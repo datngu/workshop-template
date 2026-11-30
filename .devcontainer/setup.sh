@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+
+# Create the conda environment
+conda env create -f environment.yml
+echo "conda activate workshop" >> ~/.bashrc
+
+# Install coding agents (CLI)
+npm install -g @anthropic-ai/claude-code opencode-ai
