@@ -3,6 +3,7 @@ set -e
 
 # Create the conda environment
 conda env create -f environment.yml
+conda init bash
 echo "conda activate workshop" >> ~/.bashrc
 
 # Install coding agents (CLI)
