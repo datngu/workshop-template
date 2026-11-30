@@ -3,12 +3,11 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {},
-    "ghcr.io/devcontainers/features/conda:1": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
   "hostRequirements": { "cpus": 2 },
   "remoteEnv": {
-    "PATH": "/opt/conda/envs/workshop/bin:${containerEnv:PATH}"
+    "PATH": "/home/vscode/.venv/bin:${containerEnv:PATH}"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh"
 }

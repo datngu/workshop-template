@@ -1,12 +1,12 @@
 # AI coding agent workshop: setup guide
 
-In this workshop, each participant works on their own cloud Linux machine with **GitHub Codespaces**. You do not need to install Python, R, conda or bioinformatics tools on your laptop. You only need a GitHub account and a web browser.
+In this workshop, each participant works on their own cloud Linux machine with **GitHub Codespaces**. You do not need to install Python, R or bioinformatics tools on your laptop. You only need a GitHub account and a web browser.
 
 Your machine comes with:
 
-- A conda environment named `workshop`, ready to use without activation, with Python 3.12, R, samtools, bcftools, htslib (tabix, bgzip), bedtools, PLINK 1.9, PLINK 2, GCTA and REGENIE
-- Python packages: numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn, JupyterLab
-- R packages: data.table, ggplot2, qqman
+- Bioinformatics tools: samtools, bcftools, tabix, bgzip, bedtools, PLINK 1.9 and PLINK 2
+- R with the packages data.table, ggplot2 and qqman
+- Python 3 in a virtual environment with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
 - Coding agents for the terminal: Claude Code and OpenCode
 
 Please complete steps 1 to 4 **before the workshop**. The first build takes 5 to 10 minutes.
@@ -66,11 +66,12 @@ samtools --version | head -1
 bcftools --version | head -1
 plink --version
 plink2 --version
+R --version | head -1
 claude --version
 opencode --version
 ```
 
-The first command must print `/opt/conda/envs/workshop/bin/python`. Each other command must print a version number. You do not need to run `conda activate`, because all tools are already on your `PATH`. If one command fails, see [Troubleshooting](#troubleshooting).
+The first command must print `/home/vscode/.venv/bin/python`. Each other command must print a version number. You do not need to activate anything, because all tools are already on your `PATH`. If one command fails, see [Troubleshooting](#troubleshooting).
 
 **Your setup is now complete.**
 
@@ -82,7 +83,7 @@ Your codespace is a normal Linux machine. You can:
 
 - Run code in the terminal, for example `python script.py`, `Rscript analysis.R` or `plink ...`.
 - Open images, PDFs and Jupyter notebooks (`.ipynb`) in the Explorer panel on the left.
-- Install more packages with `conda install` or `pip install`.
+- Install more Python packages with `pip install`, and system tools with `sudo apt install`.
 
 **Save your work to GitHub** often:
 
@@ -96,7 +97,7 @@ Git is already connected to your GitHub account. You do not need to set up SSH k
 
 **Important:**
 
-- Keep your code and data in `/workspaces/<your-repo-name>`. Files outside this folder can be lost if the codespace is rebuilt.
+- Keep your code and data in `/workspaces/<your-repo-name>`. Files and packages outside this folder can be lost if the codespace is rebuilt.
 - Use **public or synthetic data only**. Do not upload sensitive or personal data to Codespaces.
 - **Never** write API keys or passwords in your code or commit them to Git.
 
@@ -125,7 +126,7 @@ To stop it, use one of these methods:
 
 ![Your codespaces](docs/images/04-your-codespaces.png)
 
-When you stop a codespace, your files and the conda environment stay. The next start is fast.
+When you stop a codespace, your files and installed tools stay. The next start is fast.
 
 To restart, go to **https://github.com/codespaces** and click your codespace.
 
@@ -136,7 +137,7 @@ To restart, go to **https://github.com/codespaces** and click your codespace.
 ## Troubleshooting
 
 **A tool shows `command not found`**
-The setup can still be running. Wait until the build is complete, then open a new terminal (click **+** in the terminal panel). To see the progress, press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation Log**.
+Run `cat ~/setup-warnings.txt` to see if a package failed to install. The setup can also still be running. Wait until the build is complete, then open a new terminal (click **+** in the terminal panel). To see the progress, press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation Log**.
 
 **The codespace build failed**
 Press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation Log**. Send a screenshot of the error to the workshop organizers.
