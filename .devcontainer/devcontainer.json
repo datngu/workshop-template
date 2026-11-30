@@ -7,5 +7,8 @@
     "ghcr.io/devcontainers/features/node:1": {}
   },
   "hostRequirements": { "cpus": 2 },
+  "remoteEnv": {
+    "PATH": "/opt/conda/envs/workshop/bin:${containerEnv:PATH}"
+  },
   "postCreateCommand": "bash .devcontainer/setup.sh"
 }
