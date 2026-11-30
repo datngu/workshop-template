@@ -138,18 +138,17 @@ Cline is already installed in your codespace.
 
 ### 6c. Test Cline
 
-1. Make sure that **Act** is selected at the bottom of the Cline panel.
-2. Copy this prompt into the chat box and press Enter:
+1. Click **Auto-approve** above the chat box, and tick **Execute commands**.
+   Then Cline can run commands without asking you each time.
+2. Copy this prompt into the chat box:
 
 ```text
 Run "samtools --version" and "python --version" in the terminal, and tell me the versions.
 ```
 
-![Type a task in Act mode](docs/images/10-cline-act-mode.png)
+3. Make sure that **Act** is selected, then press Enter.
 
-3. Cline asks for permission before it runs a command. Read the command, then click **Run Command**.
-
-![Approve a command](docs/images/11-cline-run-command.png)
+![Tick Execute commands, type the prompt, select Act](docs/images/10-cline-act-mode.png)
 
 4. Cline runs the commands and replies with the version numbers.
 
@@ -161,10 +160,6 @@ You can drag the Cline icon to the **Chat** panel on the right side of VS Code.
 Then you can see your files and Cline at the same time.
 
 ![Cline in the codespace](docs/images/12-cline-in-codespace.png)
-
-**About auto-approve:** In **Auto-approve**, you can let Cline do some actions without asking.
-We recommend that you keep **Execute commands** off.
-Then you see and approve each command before Cline runs it.
 
 **Your setup is now complete.** Stop your codespace until the workshop (see [Stop your codespace](#stop-your-codespace-when-you-finish)).
 
