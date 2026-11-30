@@ -2,11 +2,12 @@ name: workshop
 channels:
   - conda-forge
   - bioconda
+  - nodefaults
 dependencies:
-  - python=3.11
+  - python=3.12
   - pandas
   - matplotlib
   - r-base
-  - samtools
-  - bcftools
+  - samtools>=1.21
+  - bcftools>=1.21
   - bedtools
