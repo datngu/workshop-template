@@ -4,10 +4,28 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
+  # Python
   - python=3.12
+  - numpy
+  - scipy
   - pandas
+  - statsmodels
+  - scikit-learn
   - matplotlib
+  - seaborn
+  - jupyterlab
+  # R
   - r-base
+  - r-data.table
+  - r-ggplot2
+  - r-qqman
+  # Sequence and variant tools
   - samtools>=1.21
   - bcftools>=1.21
+  - htslib>=1.21
   - bedtools
+  # Statistical genetics
+  - plink
+  - plink2
+  - gcta
+  - regenie
