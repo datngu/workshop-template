@@ -6,10 +6,12 @@ Your machine comes with:
 
 - Bioinformatics tools: samtools, bcftools, tabix, bgzip, bedtools, PLINK 1.9 and PLINK 2
 - R with the packages data.table, ggplot2 and qqman
-- Python 3 in a virtual environment with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
+- Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
 - Coding agents for the terminal: Claude Code and OpenCode
 
-Please complete steps 1 to 4 **before the workshop**. The first build takes 5 to 10 minutes.
+All tools are ready to use. You do not need to activate an environment.
+
+Please complete steps 1 to 5 **before the workshop**. The first build takes about 5 to 10 minutes.
 
 ---
 
@@ -25,39 +27,53 @@ Please complete steps 1 to 4 **before the workshop**. The first build takes 5 to
 ## Step 1: Create your own repository from the template
 
 1. Go to **https://github.com/datngu/workshop-template**.
-2. Click **Use this template** → **Create a new repository**.
-3. Enter a repository name, for example `workshop-<your-name>`. You can make it public or private.
-4. Click **Create repository**.
+2. Click **Use this template**, then click **Create a new repository**.
 
-![Use this template](docs/images/01-use-this-template.png)
+![Create a new repository from the template](docs/images/01-create-from-template.png)
 
 Do **not** select **Open in a codespace**. If you use that option, your work is not saved to a repository, and you can lose it.
 
 ---
 
-## Step 2: Create your codespace
+## Step 2: Name your repository
 
-1. In **your new repository**, click the green **Code** button.
+1. Make sure that **Owner** shows your own GitHub account.
+2. In **Repository name**, type a name, for example `workshop-yourname`.
+3. You can make the repository public or private.
+
+![Type a repository name](docs/images/02-repository-name.png)
+
+4. Leave all other settings as they are. Scroll down and click **Create repository**.
+
+![Click Create repository](docs/images/03-create-repository.png)
+
+---
+
+## Step 3: Create your codespace
+
+In **your new repository**:
+
+1. Click the green **Code** button.
 2. Select the **Codespaces** tab.
 3. Click **Create codespace on main**.
 
-![Create codespace](docs/images/02-create-codespace.png)
+![Create a codespace](docs/images/04-create-codespace.png)
 
-A new browser tab opens with VS Code. The first build installs all tools and takes 5 to 10 minutes. To see the progress, click **View logs**.
+A new browser tab opens with VS Code. The first build installs all tools and takes about 5 to 10 minutes. Wait until the terminal shows **Finished configuring codespace**.
 
 ---
 
-## Step 3: Trust the folder
+## Step 4: Trust the folder
 
 When VS Code asks *"Do you trust the authors of the files in this folder?"*, click **Trust Folder & Continue**.
 
-![Trust folder](docs/images/03-trust-folder.png)
+![Trust the folder](docs/images/05-trust-folder.png)
 
 ---
 
-## Step 4: Check your environment
+## Step 5: Check your environment
 
-When the build is complete, click the **+** icon in the terminal panel to open a new terminal. Then run:
+Click the **+** icon in the terminal panel to open a new terminal. Copy these commands, paste them into the terminal, and press Enter:
 
 ```sh
 which python
@@ -69,11 +85,20 @@ plink2 --version
 R --version | head -1
 claude --version
 opencode --version
+cat ~/setup-warnings.txt
 ```
 
-The first command must print `/home/vscode/.venv/bin/python`. Each other command must print a version number. You do not need to activate anything, because all tools are already on your `PATH`. If one command fails, see [Troubleshooting](#troubleshooting).
+![Check the environment](docs/images/06-check-environment.png)
 
-**Your setup is now complete.**
+Your output must look like the image above:
+
+- The first line is `/home/vscode/.venv/bin/python`.
+- Each tool prints a version number.
+- The last line says `No such file or directory`. This is correct. It means that the setup had no warnings.
+
+If a command fails, see [Troubleshooting](#troubleshooting).
+
+**Your setup is now complete.** Stop your codespace until the workshop (see [Stop your codespace](#stop-your-codespace-when-you-finish)).
 
 ---
 
@@ -119,16 +144,17 @@ The code still runs in the cloud. Only the editor runs on your laptop.
 
 A running codespace uses your free quota. **Closing the browser tab does not stop it immediately.** It continues to run for up to 30 minutes.
 
-To stop it, use one of these methods:
+To stop it:
 
-- In VS Code, press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: Stop Current Codespace**.
-- Go to **https://github.com/codespaces**, click **⋯** next to your codespace, and select **Stop codespace**.
+1. Go to **https://github.com/codespaces**.
+2. Click **⋯** next to your codespace.
+3. Click **Stop codespace**.
 
-![Your codespaces](docs/images/04-your-codespaces.png)
+![Stop the codespace](docs/images/07-stop-codespace.png)
 
-When you stop a codespace, your files and installed tools stay. The next start is fast.
+You can also stop it from VS Code: press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: Stop Current Codespace**.
 
-To restart, go to **https://github.com/codespaces** and click your codespace.
+When you stop a codespace, your files and installed tools stay. To start it again, go to **https://github.com/codespaces** and click your codespace.
 
 **Tip:** Set a shorter idle timeout (for example 15 minutes) at **https://github.com/settings/codespaces** → **Default idle timeout**.
 
@@ -137,13 +163,13 @@ To restart, go to **https://github.com/codespaces** and click your codespace.
 ## Troubleshooting
 
 **A tool shows `command not found`**
-Run `cat ~/setup-warnings.txt` to see if a package failed to install. The setup can also still be running. Wait until the build is complete, then open a new terminal (click **+** in the terminal panel). To see the progress, press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation Log**.
+The setup can still be running. Wait until the build is complete, then open a new terminal (click **+** in the terminal panel). Also run `cat ~/setup-warnings.txt` to see if a package failed to install.
 
 **The codespace build failed**
 Press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation Log**. Send a screenshot of the error to the workshop organizers.
 
 **An analysis is too slow or runs out of memory**
-Press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`), select **Codespaces: Change Machine Type**, and select the 4-core machine. This uses your quota twice as fast, so change back when you finish.
+Go to **https://github.com/codespaces**, click **⋯** next to your codespace, and select **Change machine type**. Select the 4-core machine. This uses your quota twice as fast, so change back when you finish.
 
 **GitHub says that you have used all of your quota**
 Contact the workshop organizers.
