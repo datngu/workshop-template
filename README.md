@@ -8,10 +8,11 @@ Your machine comes with:
 - R with the packages data.table, ggplot2 and qqman
 - Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
 - Coding agents for the terminal: Claude Code and OpenCode
+- The **Cline** coding agent in VS Code. UiO participants connect it to **GPT UiO** (Step 6).
 
 All tools are ready to use. You do not need to activate an environment.
 
-Please complete steps 1 to 5 **before the workshop**. The first build takes about 5 to 10 minutes.
+Please complete steps 1 to 6 **before the workshop**. The first build takes about 5 to 10 minutes.
 
 ---
 
@@ -19,6 +20,7 @@ Please complete steps 1 to 5 **before the workshop**. The first build takes abou
 
 - A **personal** GitHub account. Create one at [github.com](https://github.com/) if you do not have one.
 - A web browser (Chrome, Edge or Firefox).
+- For Step 6: a UiO account with access to [GPT UiO](https://gpt.uio.no).
 
 **About cost:** GitHub gives every personal account a free monthly quota for Codespaces. On the 2-core machine that we use, this is about **60 hours per month**. If you use all of the quota and have no payment method on your account, GitHub stops your codespace. It does not charge you.
 
@@ -98,6 +100,69 @@ Your output must look like the image above:
 
 If a command fails, see [Troubleshooting](#troubleshooting).
 
+---
+
+## Step 6: Set up Cline with GPT UiO
+
+Cline is a coding agent inside VS Code.
+It can read your files, write code and run commands in the terminal.
+In this step, you connect Cline to GPT UiO.
+
+### 6a. Copy your GPT UiO API key
+
+1. Go to **https://gpt.uio.no** and log in with your UiO account.
+2. Open **My API keys**. The page **API keys and costs** opens.
+3. Keep the tab **Up to red data** selected.
+4. Click the copy icon (**Copy API key**) next to your API key.
+
+![Copy the API key](docs/images/08-gpt-uio-api-key.png)
+
+Your API key is a password.
+Do not share it, and do not write it in your code or in Git.
+
+### 6b. Connect Cline to GPT UiO
+
+Cline is already installed in your codespace.
+
+1. Click the **Cline** icon (a small robot) in the Activity Bar on the left.
+2. If Cline asks how you want to start, select the option to **use your own API key**.
+3. In **API Provider**, select **OpenAI Compatible**.
+4. In **Base URL**, type `https://gpt.uio.no/api/v1`.
+5. In **OpenAI Compatible API Key**, paste the key from 6a.
+6. In **Model ID**, open the list and select **GPT-OSS 120B**.
+7. Click **Continue**.
+
+![Configure Cline with GPT UiO](docs/images/09-cline-configure.png)
+
+### 6c. Test Cline
+
+1. Make sure that **Act** is selected at the bottom of the Cline panel.
+2. Copy this prompt into the chat box and press Enter:
+
+```text
+Run "samtools --version" and "python --version" in the terminal, and tell me the versions.
+```
+
+![Type a task in Act mode](docs/images/10-cline-act-mode.png)
+
+3. Cline asks for permission before it runs a command. Read the command, then click **Run Command**.
+
+![Approve a command](docs/images/11-cline-run-command.png)
+
+4. Cline runs the commands and replies with the version numbers.
+
+If Cline replies with the versions, Cline works.
+If you see an error, see [Troubleshooting](#troubleshooting).
+
+**Tip:** Cline can also open in the **Chat** panel on the right side of VS Code.
+It works the same way there.
+
+![Cline in the codespace](docs/images/12-cline-in-codespace.png)
+
+**About auto-approve:** In **Auto-approve**, you can let Cline do some actions without asking.
+We recommend that you keep **Execute commands** off.
+Then you see and approve each command before Cline runs it.
+
 **Your setup is now complete.** Stop your codespace until the workshop (see [Stop your codespace](#stop-your-codespace-when-you-finish)).
 
 ---
@@ -170,6 +235,17 @@ Press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: View Creation
 
 **An analysis is too slow or runs out of memory**
 Go to **https://github.com/codespaces**, click **⋯** next to your codespace, and select **Change machine type**. Select the 4-core machine. This uses your quota twice as fast, so change back when you finish.
+
+**Cline shows an error from GPT UiO**
+
+- `401` or `Unauthorized`: the API key is wrong. Copy it again from **My API keys** at https://gpt.uio.no.
+- `Model not found` or `404`: the Model ID is wrong. Select the model again from the **Model ID** list.
+- Connection error: make sure the Base URL is exactly `https://gpt.uio.no/api/v1`.
+
+To change the settings, click the gear icon at the top of the Cline panel.
+
+**I cannot see the Cline icon**
+The codespace can still be setting up. Wait until the build is complete, then reload the browser tab.
 
 **GitHub says that you have used all of your quota**
 Contact the workshop organizers.
