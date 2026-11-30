@@ -129,7 +129,9 @@ Cline is already installed in your codespace.
 3. In **API Provider**, select **OpenAI Compatible**.
 4. In **Base URL**, type `https://gpt.uio.no/api/v1`.
 5. In **OpenAI Compatible API Key**, paste the key from 6a.
-6. In **Model ID**, open the list and select **GPT-OSS 120B**.
+6. In **Model ID**, open the list and select a model.
+   GPT UiO gives you more than one model, for example **GPT-OSS 120B** and **GLM-5.3**.
+   You can use the one you prefer.
 7. Click **Continue**.
 
 ![Configure Cline with GPT UiO](docs/images/09-cline-configure.png)
@@ -154,8 +156,9 @@ Run "samtools --version" and "python --version" in the terminal, and tell me the
 If Cline replies with the versions, Cline works.
 If you see an error, see [Troubleshooting](#troubleshooting).
 
-**Tip:** Cline can also open in the **Chat** panel on the right side of VS Code.
-It works the same way there.
+**Tip:** By default, Cline opens in the sidebar on the left.
+You can drag the Cline icon to the **Chat** panel on the right side of VS Code.
+Then you can see your files and Cline at the same time.
 
 ![Cline in the codespace](docs/images/12-cline-in-codespace.png)
 
