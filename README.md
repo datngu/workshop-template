@@ -31,7 +31,7 @@ Please complete steps 1 to 6 **before the workshop**. The first build takes abou
 1. Go to **https://github.com/datngu/workshop-template**.
 2. Click **Use this template**, then click **Create a new repository**.
 
-![Create a new repository from the template](docs/images/01-create-from-template.png)
+<img src="docs/images/01-create-from-template.png" alt="Create a new repository from the template" width="600">
 
 Do **not** select **Open in a codespace**. If you use that option, your work is not saved to a repository, and you can lose it.
 
@@ -43,11 +43,11 @@ Do **not** select **Open in a codespace**. If you use that option, your work is 
 2. In **Repository name**, type a name, for example `workshop-yourname`.
 3. You can make the repository public or private.
 
-![Type a repository name](docs/images/02-repository-name.png)
+<img src="docs/images/02-repository-name.png" alt="Type a repository name" width="700">
 
 4. Leave all other settings as they are. Scroll down and click **Create repository**.
 
-![Click Create repository](docs/images/03-create-repository.png)
+<img src="docs/images/03-create-repository.png" alt="Click Create repository" width="700">
 
 ---
 
@@ -59,7 +59,7 @@ In **your new repository**:
 2. Select the **Codespaces** tab.
 3. Click **Create codespace on main**.
 
-![Create a codespace](docs/images/04-create-codespace.png)
+<img src="docs/images/04-create-codespace.png" alt="Create a codespace" width="560">
 
 A new browser tab opens with VS Code. The first build installs all tools and takes about 5 to 10 minutes. Wait until the terminal shows **Finished configuring codespace**.
 
@@ -69,7 +69,7 @@ A new browser tab opens with VS Code. The first build installs all tools and tak
 
 When VS Code asks *"Do you trust the authors of the files in this folder?"*, click **Trust Folder & Continue**.
 
-![Trust the folder](docs/images/05-trust-folder.png)
+<img src="docs/images/05-trust-folder.png" alt="Trust the folder" width="500">
 
 ---
 
@@ -90,7 +90,7 @@ opencode --version
 cat ~/setup-warnings.txt
 ```
 
-![Check the environment](docs/images/06-check-environment.png)
+<img src="docs/images/06-check-environment.png" alt="Check the environment" width="800">
 
 Your output must look like the image above:
 
@@ -115,7 +115,7 @@ In this step, you connect Cline to GPT UiO.
 3. Keep the tab **Up to red data** selected.
 4. Click the copy icon (**Copy API key**) next to your API key.
 
-![Copy the API key](docs/images/08-gpt-uio-api-key.png)
+<img src="docs/images/08-gpt-uio-api-key.png" alt="Copy the API key" width="550">
 
 Your API key is a password.
 Do not share it, and do not write it in your code or in Git.
@@ -134,7 +134,7 @@ Cline is already installed in your codespace.
    You can use the one you prefer.
 7. Click **Continue**.
 
-![Configure Cline with GPT UiO](docs/images/09-cline-configure.png)
+<img src="docs/images/09-cline-configure.png" alt="Configure Cline with GPT UiO" width="360">
 
 ### 6c. Test Cline
 
@@ -148,7 +148,7 @@ Run "samtools --version" and "python --version" in the terminal, and tell me the
 
 3. Make sure that **Act** is selected, then press Enter.
 
-![Tick Execute commands, type the prompt, select Act](docs/images/10-cline-act-mode.png)
+<img src="docs/images/10-cline-act-mode.png" alt="Tick Execute commands, type the prompt, select Act" width="480">
 
 4. Cline runs the commands and replies with the version numbers.
 
@@ -213,7 +213,7 @@ To stop it:
 2. Click **⋯** next to your codespace.
 3. Click **Stop codespace**.
 
-![Stop the codespace](docs/images/07-stop-codespace.png)
+<img src="docs/images/07-stop-codespace.png" alt="Stop the codespace" width="650">
 
 You can also stop it from VS Code: press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) and select **Codespaces: Stop Current Codespace**.
 
