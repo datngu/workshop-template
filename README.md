@@ -12,6 +12,17 @@ Your machine comes with:
 
 All tools are ready to use. You do not need to activate an environment.
 
+**Status of the coding agents:**
+
+| Agent | Where | Status |
+| --- | --- | --- |
+| Cline with GPT UiO | VS Code | Tested. This guide shows how to set it up (Step 6). |
+| Claude Code | Terminal and VS Code | Installed, not tested. Needs your own Anthropic account. |
+| Codex | Terminal and VS Code | Installed, not tested. Needs your own OpenAI account. |
+| OpenCode | Terminal | Installed, not tested. |
+
+We recommend Cline with GPT UiO for the workshop.
+
 Please complete steps 1 to 6 **before the workshop**. The first build takes about 5 to 10 minutes.
 
 ---
