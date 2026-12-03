@@ -6,7 +6,7 @@ rm -f "$WARN"
 # 1. Bioinformatics tools and R from apt.
 # Each package is installed separately, so one missing package does not stop the setup.
 sudo apt-get update
-APT_PKGS="python3-venv samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2"
+APT_PKGS="python3-venv python3-dev build-essential samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2"
 for p in $APT_PKGS; do
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$p" \
     || echo "apt: could not install $p" >> "$WARN"
@@ -14,6 +14,26 @@ done
 
 # PLINK 1.9 is installed as "plink1.9". Make "plink" point to it.
 if [ -x /usr/bin/plink1.9 ]; then sudo ln -sf /usr/bin/plink1.9 /usr/local/bin/plink; fi
+
+# bcftools liftover plugin (from the "score" plugins, https://github.com/freeseek/score).
+# It is not in the apt package, so build it against the installed bcftools and htslib.
+install_liftover() {
+  local v dir tmp
+  v=$(bcftools --version | head -1 | awk '{print $2}') &&
+  dir=$(dirname "$(dpkg -L bcftools | grep '/bcftools/.*\.so$' | head -1)") &&
+  tmp=$(mktemp -d) &&
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    build-essential libhts-dev zlib1g-dev libbz2-dev liblzma-dev libgsl-dev &&
+  curl -fsSL "https://github.com/samtools/bcftools/releases/download/$v/bcftools-$v.tar.bz2" \
+    | tar -xj -C "$tmp" &&
+  curl -fsSL https://raw.githubusercontent.com/freeseek/score/master/liftover.c \
+    -o "$tmp/bcftools-$v/plugins/liftover.c" &&
+  (cd "$tmp/bcftools-$v" && ./configure --with-htslib=system && make plugins/liftover.so) &&
+  sudo install -m 0755 "$tmp/bcftools-$v/plugins/liftover.so" "$dir/" &&
+  rm -rf "$tmp" &&
+  bcftools plugin -l | grep -qx liftover
+}
+install_liftover || echo "bcftools: could not install the liftover plugin" >> "$WARN"
 
 # 2. R package from CRAN
 sudo Rscript -e 'install.packages("qqman", repos = "https://cloud.r-project.org")' \
@@ -23,9 +43,10 @@ sudo Rscript -e 'install.packages("qqman", repos = "https://cloud.r-project.org"
 python3 -m venv ~/.venv
 ~/.venv/bin/pip install --upgrade pip
 ~/.venv/bin/pip install numpy scipy pandas statsmodels scikit-learn matplotlib seaborn jupyterlab
+~/.venv/bin/pip install CrossMap || echo "pip: could not install CrossMap" >> "$WARN"
 
 # 4. Coding agents (CLI)
-npm install -g @anthropic-ai/claude-code opencode-ai \
+npm install -g @anthropic-ai/claude-code @openai/codex opencode-ai \
   || echo "npm: could not install coding agents" >> "$WARN"
 
 if [ -f "$WARN" ]; then

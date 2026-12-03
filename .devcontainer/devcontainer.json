@@ -14,7 +14,9 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "saoudrizwan.claude-dev"
+        "saoudrizwan.claude-dev",
+        "anthropic.claude-code",
+        "openai.chatgpt"
       ]
     }
   },
