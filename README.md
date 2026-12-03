@@ -4,11 +4,11 @@ In this workshop, each participant works on their own cloud Linux machine with *
 
 Your machine comes with:
 
-- Bioinformatics tools: samtools, bcftools, tabix, bgzip, bedtools, PLINK 1.9 and PLINK 2
+- Bioinformatics tools: samtools, bcftools (with the liftover plugin), tabix, bgzip, bedtools, PLINK 1.9, PLINK 2 and CrossMap
 - R with the packages data.table, ggplot2 and qqman
 - Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
-- Coding agents for the terminal: Claude Code and OpenCode
-- The **Cline** coding agent in VS Code. UiO participants connect it to **GPT UiO** (Step 6).
+- Coding agents for the terminal: Claude Code, Codex and OpenCode
+- Coding agents in VS Code: **Cline**, **Claude Code** and **Codex**. UiO participants connect Cline to **GPT UiO** (Step 6).
 
 All tools are ready to use. You do not need to activate an environment.
 
@@ -85,7 +85,10 @@ bcftools --version | head -1
 plink --version
 plink2 --version
 R --version | head -1
+CrossMap --version
+bcftools plugin -l | grep liftover
 claude --version
+codex --version
 opencode --version
 cat ~/setup-warnings.txt
 ```
@@ -96,6 +99,7 @@ Your output must look like the image above:
 
 - The first line is `/home/vscode/.venv/bin/python`.
 - Each tool prints a version number.
+- The liftover line prints `liftover`.
 - The last line says `No such file or directory`. This is correct. It means that the setup had no warnings.
 
 If a command fails, see [Troubleshooting](#troubleshooting).
