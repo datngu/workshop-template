@@ -6,7 +6,7 @@ rm -f "$WARN"
 # 1. Bioinformatics tools and R from apt.
 # Each package is installed separately, so one missing package does not stop the setup.
 sudo apt-get update
-APT_PKGS="python3-venv python3-dev build-essential samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2"
+APT_PKGS="python3-venv python3-dev build-essential samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2 r-cran-testthat"
 for p in $APT_PKGS; do
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$p" \
     || echo "apt: could not install $p" >> "$WARN"
@@ -61,6 +61,7 @@ sudo Rscript -e 'install.packages("qqman", repos = "https://cloud.r-project.org"
 python3 -m venv ~/.venv
 ~/.venv/bin/pip install --upgrade pip
 ~/.venv/bin/pip install numpy scipy pandas statsmodels scikit-learn matplotlib seaborn jupyterlab
+~/.venv/bin/pip install pytest pysam || echo "pip: could not install pytest and/or pysam" >> "$WARN"
 ~/.venv/bin/pip install CrossMap || echo "pip: could not install CrossMap" >> "$WARN"
 
 # 4. Coding agents (CLI)

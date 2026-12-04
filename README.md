@@ -5,8 +5,8 @@ In this workshop, each participant works on their own cloud Linux machine with *
 Your machine comes with:
 
 - Bioinformatics tools: samtools, bcftools (with the liftover plugin), UCSC liftOver, tabix, bgzip, bedtools, PLINK 1.9, PLINK 2 and CrossMap
-- R with the packages data.table, ggplot2 and qqman
-- Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
+- R with the packages data.table, ggplot2, qqman and testthat
+- Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn, JupyterLab, pytest and pysam
 - Coding agents for the terminal: Claude Code, Codex and OpenCode
 - Coding agents in VS Code: **Cline**, **Claude Code** and **Codex**. UiO participants connect Cline to **GPT UiO** (Step 6).
 
@@ -93,11 +93,13 @@ Click the **+** icon in the terminal panel to open a new terminal. Copy these co
 ```sh
 which python
 python --version
+python -c "import pytest, pysam; print('pytest', pytest.__version__, 'pysam', pysam.__version__)"
 samtools --version | head -1
 bcftools --version | head -1
 plink --version
 plink2 --version
 R --version | head -1
+Rscript -e 'cat("testthat", as.character(packageVersion("testthat")), "\n")'
 CrossMap --version
 bcftools plugin -l | grep liftover
 command -v liftOver
