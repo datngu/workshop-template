@@ -4,7 +4,7 @@ In this workshop, each participant works on their own cloud Linux machine with *
 
 Your machine comes with:
 
-- Bioinformatics tools: samtools, bcftools (with the liftover plugin), tabix, bgzip, bedtools, PLINK 1.9, PLINK 2 and CrossMap
+- Bioinformatics tools: samtools, bcftools (with the liftover plugin), UCSC liftOver, tabix, bgzip, bedtools, PLINK 1.9, PLINK 2 and CrossMap
 - R with the packages data.table, ggplot2 and qqman
 - Python 3 with numpy, scipy, pandas, statsmodels, scikit-learn, matplotlib, seaborn and JupyterLab
 - Coding agents for the terminal: Claude Code, Codex and OpenCode
@@ -100,6 +100,7 @@ plink2 --version
 R --version | head -1
 CrossMap --version
 bcftools plugin -l | grep liftover
+command -v liftOver
 claude --version
 codex --version
 opencode --version
@@ -113,6 +114,7 @@ Your output must look like the image above:
 - The first line is `/home/vscode/.venv/bin/python`.
 - Each tool prints a version number.
 - The liftover line prints `liftover`.
+- `command -v liftOver` prints `/usr/local/bin/liftOver`.
 - The last line says `No such file or directory`. This is correct. It means that the setup had no warnings.
 
 If a command fails, see [Troubleshooting](#troubleshooting).

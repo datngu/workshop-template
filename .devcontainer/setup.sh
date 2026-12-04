@@ -35,6 +35,24 @@ install_liftover() {
 }
 install_liftover || echo "bcftools: could not install the liftover plugin" >> "$WARN"
 
+# UCSC liftOver is a separate executable used by the workshop's BED workflows.
+install_ucsc_liftover() (
+  set -e
+  if [ "$(uname -m)" != x86_64 ]; then
+    echo "UCSC liftOver: unsupported architecture $(uname -m)" >&2
+    exit 1
+  fi
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/liftOver -o "$tmp/liftOver"
+  chmod 0755 "$tmp/liftOver"
+  # liftOver prints its usage and exits nonzero when invoked without arguments.
+  "$tmp/liftOver" > "$tmp/usage" 2>&1 || true
+  grep -q 'liftOver - Move' "$tmp/usage"
+  sudo install -m 0755 "$tmp/liftOver" /usr/local/bin/liftOver
+)
+install_ucsc_liftover || echo "UCSC liftOver: installation failed" >> "$WARN"
+
 # 2. R package from CRAN
 sudo Rscript -e 'install.packages("qqman", repos = "https://cloud.r-project.org")' \
   || echo "R: could not install qqman" >> "$WARN"
