@@ -49,6 +49,18 @@ python3 -m venv ~/.venv
 npm install -g @anthropic-ai/claude-code @openai/codex opencode-ai \
   || echo "npm: could not install coding agents" >> "$WARN"
 
+# 5. Clone workshop materials alongside the participant's own work.
+workspace_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+materials_dir="$workspace_dir/OBiWoW-2026-responsible-ai"
+if [ -e "$materials_dir" ]; then
+  if [ ! -d "$materials_dir/.git" ]; then
+    echo "workshop materials: $materials_dir exists but is not a Git clone; left untouched" >> "$WARN"
+  fi
+else
+  GIT_TERMINAL_PROMPT=0 git clone https://github.com/ofrei-lab/OBiWoW-2026-responsible-ai.git "$materials_dir" \
+    || echo "workshop materials: clone failed; see README for manual setup" >> "$WARN"
+fi
+
 if [ -f "$WARN" ]; then
   echo "Setup finished with warnings:"; cat "$WARN"
 else

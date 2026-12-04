@@ -74,6 +74,8 @@ In **your new repository**:
 
 A new browser tab opens with VS Code. The first build installs all tools and takes about 5 to 10 minutes. Wait until the terminal shows **Finished configuring codespace**.
 
+Setup also clones the workshop materials into `OBiWoW-2026-responsible-ai/` at the root of your repository. This is a separate Git repository. If it is missing, see [Troubleshooting](#troubleshooting).
+
 ---
 
 ## Step 4: Trust the folder
@@ -182,6 +184,18 @@ Then you can see your files and Cline at the same time.
 
 ## Working in your codespace
 
+### Workshop materials
+
+The `OBiWoW-2026-responsible-ai/` folder is a separate clone of the [workshop repository](https://github.com/ofrei-lab/OBiWoW-2026-responsible-ai). When the organizers announce an update, run this command from the root of your repository:
+
+```sh
+git -C OBiWoW-2026-responsible-ai pull --ff-only
+```
+
+Keep your own analysis code and other work outside this folder, in your own repository. The materials folder is ignored by your repository's Git configuration; changes inside it are not included when you commit your own work. Setup leaves an existing folder untouched and does not update it automatically.
+
+### Your work
+
 Your codespace is a normal Linux machine. You can:
 
 - Run code in the terminal, for example `python script.py`, `Rscript analysis.R` or `plink ...`.
@@ -239,6 +253,16 @@ When you stop a codespace, your files and installed tools stay. To start it agai
 ---
 
 ## Troubleshooting
+
+**The workshop materials folder is missing**
+
+From the root of your repository, run:
+
+```sh
+git clone https://github.com/ofrei-lab/OBiWoW-2026-responsible-ai.git
+```
+
+If the folder already exists, inspect it before taking any action; setup will not overwrite it. The clone requires network access and permission to read the workshop repository. If cloning or pulling fails, contact the organizers.
 
 **A tool shows `command not found`**
 The setup can still be running. Wait until the build is complete, then open a new terminal (click **+** in the terminal panel). Also run `cat ~/setup-warnings.txt` to see if a package failed to install.
