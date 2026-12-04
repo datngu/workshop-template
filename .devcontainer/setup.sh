@@ -6,7 +6,7 @@ rm -f "$WARN"
 # 1. Bioinformatics tools and R from apt.
 # Each package is installed separately, so one missing package does not stop the setup.
 sudo apt-get update
-APT_PKGS="python3-venv python3-dev build-essential samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2 r-cran-testthat"
+APT_PKGS="file python3-venv python3-dev build-essential samtools bcftools tabix bedtools plink1.9 plink2 r-base r-cran-data.table r-cran-ggplot2 r-cran-testthat"
 for p in $APT_PKGS; do
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$p" \
     || echo "apt: could not install $p" >> "$WARN"
